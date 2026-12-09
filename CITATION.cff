@@ -9,8 +9,7 @@ authors:
     affiliation: "Universidad Pontificia Bolivariana, Bucaramanga, Colombia"
 repository-code: "https://github.com/LuisAngel-UPB/tclab-mimo-partial-decoupling"
 url: "https://github.com/LuisAngel-UPB/tclab-mimo-partial-decoupling"
-license:
-  - MIT
+license: MIT
 version: "1.0.0"
 keywords:
   - TCLab
