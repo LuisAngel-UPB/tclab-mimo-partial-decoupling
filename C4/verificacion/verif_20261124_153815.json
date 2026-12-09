@@ -1,0 +1,15 @@
+{
+ "id": "20261124_153815",
+ "fecha": "2026-11-24T16:05:23",
+ "hw": "kit",
+ "montaje": "C4",
+ "TBAR": 50.0,
+ "T_reposo": 30.235225806451623,
+ "T_reposo_origen": "medida",
+ "K_fuente": "NB05/factory_ref",
+ "tol": 0.08,
+ "duracion_min": 26.6,
+ "asentado": false,
+ "estado": "FALLA",
+ "motivo": "no se asentó en 1200 s tras la rampa"
+}

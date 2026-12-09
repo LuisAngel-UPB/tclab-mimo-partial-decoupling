@@ -1,0 +1,43 @@
+{
+ "id": "20261124_165114",
+ "fecha": "2026-11-24T17:28:21",
+ "hw": "kit",
+ "montaje": "C4",
+ "TBAR": 50.0,
+ "T_reposo": 30.241419354838726,
+ "T_reposo_origen": "medida",
+ "K_fuente": "NB05/factory_ref",
+ "tol": 0.08,
+ "duracion_min": 36.6,
+ "asentado": false,
+ "Q1_med": 31.087787033600126,
+ "Q2_med": 38.01429702683023,
+ "Q1_std": 2.9529338772110503,
+ "Q2_std": 3.4572955553399445,
+ "deriva_pct": [
+  7.39,
+  6.33
+ ],
+ "e_max_ventana": 0.4200000000000017,
+ "rho": 1.2228048585685378,
+ "rho_esp": 1.2543834048864297,
+ "err_rho_pct": -2.5174556833961783,
+ "err_rho_pct_por_montaje": {
+  "F": -24.3,
+  "C4": -2.5,
+  "C2": 35.6,
+  "C1": 97.2
+ },
+ "montaje_mas_cercano": "C4",
+ "g1": 1.5733815900998582,
+ "g2": 1.9239386527563982,
+ "ref_id": null,
+ "err1_ref_pct": null,
+ "err2_ref_pct": null,
+ "Q1_esp": 32.21784032225134,
+ "Q2_esp": 40.413524241512945,
+ "err1_K_pct": -3.507538920511505,
+ "err2_K_pct": -5.936693866005927,
+ "estado": "FALLA",
+ "motivo": "no se asentó en 1800 s tras la rampa (|e| máx. en la ventana 0.42 °C)"
+}

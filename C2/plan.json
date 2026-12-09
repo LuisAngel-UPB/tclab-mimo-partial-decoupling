@@ -1,0 +1,133 @@
+[
+ {
+  "id": 0,
+  "bloque": 0,
+  "diseno": "C2|k12=0.25-PID",
+  "hecho": true,
+  "archivo": "00_C2_k12=0.25-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T12:38:45"
+ },
+ {
+  "id": 1,
+  "bloque": 0,
+  "diseno": "C2|k12=0.75-PID",
+  "hecho": true,
+  "archivo": "01_C2_k12=0.75-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T14:13:02"
+ },
+ {
+  "id": 2,
+  "bloque": 0,
+  "diseno": "C2|k12=0.5-PID",
+  "hecho": true,
+  "archivo": "02_C2_k12=0.5-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T15:45:03"
+ },
+ {
+  "id": 3,
+  "bloque": 0,
+  "diseno": "C2|P-PID",
+  "hecho": true,
+  "archivo": "03_C2_P-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T17:17:03"
+ },
+ {
+  "id": 4,
+  "bloque": 0,
+  "diseno": "C2|k12=0-PID",
+  "hecho": true,
+  "archivo": "04_C2_k12=0-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T18:49:04"
+ },
+ {
+  "id": 5,
+  "bloque": 0,
+  "diseno": "C2|k12=1-PID",
+  "hecho": true,
+  "archivo": "05_C2_k12=1-PID.csv",
+  "asentado": true,
+  "verificacion": "20261126_103019",
+  "fin": "2026-11-26T20:21:04"
+ },
+ {
+  "id": 6,
+  "bloque": 1,
+  "diseno": "C2|k12=0.5-PID",
+  "hecho": true,
+  "archivo": "06_C2_k12=0.5-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T10:15:42"
+ },
+ {
+  "id": 7,
+  "bloque": 1,
+  "diseno": "C2|P-PID",
+  "hecho": true,
+  "archivo": "07_C2_P-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T11:47:45"
+ },
+ {
+  "id": 8,
+  "bloque": 1,
+  "diseno": "C2|k12=0.25-PID",
+  "hecho": true,
+  "archivo": "08_C2_k12=0.25-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T13:21:37"
+ },
+ {
+  "id": 9,
+  "bloque": 1,
+  "diseno": "C2|k12=0-PID",
+  "hecho": true,
+  "archivo": "09_C2_k12=0-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T14:53:38"
+ },
+ {
+  "id": 10,
+  "bloque": 1,
+  "diseno": "C2|k12=0.75-PID",
+  "hecho": true,
+  "archivo": "10_C2_k12=0.75-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T16:25:38"
+ },
+ {
+  "id": 11,
+  "bloque": 1,
+  "diseno": "C2|k12=1-PID",
+  "hecho": true,
+  "archivo": "11_C2_k12=1-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_081631",
+  "fin": "2026-11-27T18:04:16"
+ },
+ {
+  "id": 12,
+  "bloque": 2,
+  "diseno": "C2|k12=0.5-PID",
+  "hecho": true,
+  "extra": true,
+  "archivo": "12_C2_k12=0.5-PID.csv",
+  "asentado": true,
+  "verificacion": "20261127_182107",
+  "fin": "2026-11-27T20:17:45"
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "id": "20261126_081501",
+ "fecha": "2026-11-26T08:45:05",
+ "hw": "kit",
+ "montaje": "C2",
+ "TBAR": 50.0,
+ "T_reposo": 29.274935483870983,
+ "T_reposo_origen": "medida",
+ "K_fuente": "NB05/factory_ref",
+ "tol": 0.08,
+ "duracion_min": 29.6,
+ "asentado": true,
+ "Q1_med": 36.06254050658724,
+ "Q2_med": 36.150847372474,
+ "Q1_std": 2.540220115956303,
+ "Q2_std": 3.4447234787805154,
+ "deriva_pct": [
+  -1.69,
+  6.4
+ ],
+ "e_max_ventana": 0.4200000000000017,
+ "rho": 1.0024487145011491,
+ "rho_esp": 0.9016393442622945,
+ "err_rho_pct": 11.180675608309336,
+ "err_rho_pct_por_montaje": {
+  "F": -38.0,
+  "C4": -20.1,
+  "C2": 11.2,
+  "C1": 61.7
+ },
+ "montaje_mas_cercano": "C2",
+ "g1": 1.7400447886915877,
+ "g2": 1.744305661598306,
+ "ref_id": null,
+ "err1_ref_pct": null,
+ "err2_ref_pct": null,
+ "Q1_esp": 34.47865752540078,
+ "Q2_esp": 31.08731416224658,
+ "err1_K_pct": 4.593806995007274,
+ "err2_K_pct": 16.2881012615002,
+ "estado": "FALLA",
+ "motivo": "ρ = Q̄2/Q̄1 = 1.00: +11.2 % frente a 0.90 (> ±8 %); 1.ª referencia: nivel [5.0, 16.0] % frente a K⁻¹ de NB05 (> ±15 %); medir la tensión de la fuente en el conector de los calentadores (≈ 20 % más potencia ↔ ≈ 10 % menos tensión) y, si es la de NB05, repetir con ACEPTAR_NIVEL = True"
+}

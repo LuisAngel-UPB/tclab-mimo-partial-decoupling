@@ -1,0 +1,25 @@
+{
+ "id": "20261126_103019",
+ "montaje": "C2",
+ "hw": "kit",
+ "g": [
+  1.8150520752265866,
+  1.8258772757428945
+ ],
+ "Q": [
+  36.48254671205439,
+  36.70013324243218
+ ],
+ "T_reposo": 29.9,
+ "rho": 1.005964126684881,
+ "err_K_pct": [
+  9.1,
+  21.7
+ ],
+ "aceptada_a_mano": true,
+ "rho_propio": true,
+ "rho_NB05": 0.9016393442622946,
+ "err_rho_NB05_pct": 11.6,
+ "origen": "ACEPTAR_MONTAJE = True (esta sesi\u00f3n)",
+ "nota": "remontaje aceptado: \u03c1 y nivel propios"
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "bloque": 0,
+  "diseno": "C1|k12=0.5-PID",
+  "hecho": true,
+  "archivo": "00_C1_k12=0.5-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-01T16:27:40"
+ },
+ {
+  "id": 1,
+  "bloque": 0,
+  "diseno": "C1|P-PID",
+  "hecho": true,
+  "archivo": "01_C1_P-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-01T17:59:40"
+ },
+ {
+  "id": 2,
+  "bloque": 0,
+  "diseno": "C1|k12=0.25-PID",
+  "hecho": true,
+  "archivo": "02_C1_k12=0.25-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-01T19:31:41"
+ },
+ {
+  "id": 3,
+  "bloque": 0,
+  "diseno": "C1|k12=0-PID",
+  "hecho": true,
+  "archivo": "03_C1_k12=0-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-01T21:06:42"
+ },
+ {
+  "id": 4,
+  "bloque": 0,
+  "diseno": "C1|k12=0.75-PID",
+  "hecho": true,
+  "archivo": "04_C1_k12=0.75-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-01T22:41:01"
+ },
+ {
+  "id": 5,
+  "bloque": 0,
+  "diseno": "C1|k12=1-PID",
+  "hecho": true,
+  "archivo": "05_C1_k12=1-PID.csv",
+  "asentado": true,
+  "verificacion": "20261201_142146",
+  "fin": "2026-12-02T00:16:15"
+ },
+ {
+  "id": 6,
+  "bloque": 1,
+  "diseno": "C1|k12=0.25-PID",
+  "hecho": true,
+  "archivo": "06_C1_k12=0.25-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T16:04:05"
+ },
+ {
+  "id": 7,
+  "bloque": 1,
+  "diseno": "C1|k12=1-PID",
+  "hecho": true,
+  "archivo": "07_C1_k12=1-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T17:50:53"
+ },
+ {
+  "id": 8,
+  "bloque": 1,
+  "diseno": "C1|k12=0.75-PID",
+  "hecho": true,
+  "archivo": "08_C1_k12=0.75-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T19:22:53"
+ },
+ {
+  "id": 9,
+  "bloque": 1,
+  "diseno": "C1|k12=0-PID",
+  "hecho": true,
+  "archivo": "09_C1_k12=0-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T20:55:19"
+ },
+ {
+  "id": 10,
+  "bloque": 1,
+  "diseno": "C1|k12=0.5-PID",
+  "hecho": true,
+  "archivo": "10_C1_k12=0.5-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T22:27:23"
+ },
+ {
+  "id": 11,
+  "bloque": 1,
+  "diseno": "C1|P-PID",
+  "hecho": true,
+  "archivo": "11_C1_P-PID.csv",
+  "asentado": true,
+  "verificacion": null,
+  "fin": "2026-12-02T23:59:23"
+ }
+]
