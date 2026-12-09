@@ -4,6 +4,7 @@ pandas>=1.5
 scipy>=1.9
 matplotlib>=3.6
 pillow>=9.0
+statsmodels>=0.13
 # NB07 and NB08 (surrogates and gradient tuning, CPU only)
 torch>=2.0
 joblib>=1.2

@@ -1,0 +1,1 @@
+NO-GO: λ11 = 1.22 < 1.7 -> el montaje no acopla lo suficiente; revisar el contacto térmico

@@ -1,0 +1,15 @@
+{
+ "estado": "GO",
+ "lambda11": 1.9819865241185934,
+ "cond": 7.276157796776067,
+ "dT_max_45C": 7.2714713238858835,
+ "dT_max_45C_Q10_90": 4.634315459652278,
+ "rmse_val_max": 0.564,
+ "tres_nodos": false,
+ "criterios": {
+  "LAMBDA_GO": 1.7,
+  "DT_MIN_45C": 3.0,
+  "RMSE_3NODOS": 1.0
+ },
+ "texto": "GO: \u03bb11 = 1.98 (f\u00e1brica 1.16), condici\u00f3n = 7.3, |T1\u2212T2| alcanzable 7.3 \u00b0C (con 10\u201390 % de Q: 4.6 \u00b0C) -> correr E3 y seguir con la identificaci\u00f3n MIMO"
+}

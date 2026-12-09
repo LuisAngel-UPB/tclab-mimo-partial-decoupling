@@ -1,0 +1,15 @@
+{
+ "estado": "NO_GO",
+ "lambda11": 1.215071816252153,
+ "cond": 3.0989289627326286,
+ "dT_max_45C": 12.695606142674649,
+ "dT_max_45C_Q10_90": 7.031098977404483,
+ "rmse_val_max": 0.301,
+ "tres_nodos": false,
+ "criterios": {
+  "LAMBDA_GO": 1.7,
+  "DT_MIN_45C": 3.0,
+  "RMSE_3NODOS": 1.0
+ },
+ "texto": "NO-GO: \u03bb11 = 1.22 < 1.7 -> el montaje no acopla lo suficiente; revisar el contacto t\u00e9rmico"
+}

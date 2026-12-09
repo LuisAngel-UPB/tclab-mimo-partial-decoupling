@@ -2,13 +2,13 @@
 
 Data and code for the paper
 
-> L. Angel, *Learning how much to decouple: joint gradient tuning of a partial inverted decoupler and PID-type controllers through physics-informed surrogates*, submitted to ISA Transactions.
+> L. Angel, *How much to decouple? An experimental study of partial inverted decoupling on a thermal process with physically graded coupling*, submitted to ISA Transactions.
 
 The repository contains every measurement taken on the hardware (open-loop identification and closed-loop campaign), the identified surrogates, the tuned controllers, the four Jupyter notebooks that produced them, and the scripts that rebuild the figures and tables of the paper from those files.
 
 ## What the work does
 
-A two-input two-output temperature control laboratory (TCLab) is controlled with two 2-DOF PID loops and a partial inverted decoupler whose grade on each cross path, κ12 and κ21 ∈ [0, 1], is tuned jointly with the PID constants by gradient descent through a differentiable closed loop of a grey-box surrogate. The surrogate is identified with a physics-informed network, and its coupling enters as a pad conductance. The thermal coupling of the kit is set physically, which gives four coupling levels. The two-pad assembly is not used for training and serves as an out-of-sample test. On hardware, a grid over κ12 at the four assemblies locates the grade that minimizes the closed-loop cost.
+The work measures how much to decouple a two-input two-output temperature control laboratory (TCLab) whose thermal coupling is set physically: the factory kit and a common heat sink with four, two or one thermal pads per transistor tab give four coupling levels (λ11 = 1.2–3.1). Two 2-DOF PID loops and a partial inverted decoupler with a grade κij ∈ [0, 1] on each cross path are tuned jointly by gradient descent through differentiable grey-box surrogates whose parameters are physical (identified with a physics-informed network), under shared worst-case robustness and noise bounds. On hardware, a grid over κ12 (κ21 = 0) at the four assemblies, plus the design with learned grades, gives 48 closed-loop runs (40 on the grid). The result is a simple design rule: one-way partial decoupling at grade 0.75 on the path with the smaller static compensation gain (here κ12 = 0.75, κ21 = 0), evaluated by leave-one-assembly-out. The two-pad assembly is not used for training and serves as an out-of-sample test of the surrogates.
 
 ## Hardware
 
@@ -32,7 +32,7 @@ The notebooks use paths relative to the repository root, so they run from there 
 ```
 NB05_caracterizacion_acoplamiento.ipynb   open-loop tests E1/E2/E3 on the kit, FOPDT 2x2, λ11, physical models
 NB07_sustitutos_MIMO.ipynb                identification ablation: FOPDT, OE (integer/fractional), PINN, fPINN (CPU only)
-NB08_sintonia_kappa.ipynb                 joint gradient tuning of κ and 2-DOF PID / FOPID on the surrogates (CPU only)
+NB08_sintonia_kappa.ipynb                 joint gradient tuning of κ and the 2-DOF PID loops on the surrogates (CPU only)
 NB09_kappa_kit.ipynb                      closed-loop campaign on the kit: κ12 grid and learned P-PID per assembly
 
 factory_ref/        factory kit, open-loop experiments A, B (steps) and C (validation), 6 Nov 2026
@@ -74,15 +74,21 @@ Install the requirements (`pip install -r requirements.txt`) and run the scripts
 | Fig. 5, optimal grades vs λ11 | `figures/src/fig_kappa.py` | `data/barrido_kappa_lambda.csv`, `data/kappa_por_montaje.csv` (copies from `NB08_out/`), `data/kit_runs.csv` |
 | Fig. 6, hardware cost vs κ12 | `figures/src/fig_kit_kappa.py` | `data/kit_runs.csv` |
 | Figs. 7 and 8, closed-loop responses and inputs | `figures/src/fig_time.py`, `fig_time_u.py` | `NB09_out/*/corridas/` |
+| Fig. 9, complete runs at C1 (interaction windows); `data/interaction_kit.csv` | `figures/src/fig_staircase.py` | `NB09_out/C1/corridas/`, `data/kit_runs.csv` |
+| Fig. 10, stability and robust stability of the designs run on the kit; `data/stability.json` | `figures/src/stability.py` (uses `sim_check.py`) | `NB08_out/controladores_NB09.json`, `NB07_out/sustitutos/` |
+| Joint analysis of the hardware grid (F test, Holm contrasts, interaction, bootstrap argmin, sensitivity); `data/kit_joint.json` | `figures/src/kit_joint.py` | `data/kit_runs.csv` |
+| Table of the design rule (leave-one-assembly-out regret); `data/rule_loo.csv` | `figures/src/rule_loo.py` | `data/kit_runs.csv` |
+| Model-based checks: designs evaluated on the OE grey box (not used for tuning) and on the tuning model; `data/sim_check_*.json` | `figures/src/sim_check.py [root] OE_entero` and `... PINN_entera_s0` | `NB08_out/`, `NB07_out/sustitutos/` |
 | Table of controller constants and supplementary S1 | `figures/src/tab_constants.py` (writes `figures/tab_constants.tex` and `data/constantes_kit_S1.csv` = `supplementary/S1_controller_constants_kit.csv`) | `NB08_out/controladores_NB09.json` |
 | Table of hardware results (optimal grade per assembly) | `figures/src/build_kit_data.py`, then `kit_summary.py` (writes `data/kit_summary.csv`) | `NB09_out/*/metricas_*`, `NB09_out/*/corridas/`, `NB08_out/kappa*.csv` |
+| Table of nominal parameters | taken from the literature (Park et al., 2020) | – |
 | Table of coupling levels | NB05 outputs | `NB05_out/*/tabla_fopdt.csv`, `comparacion_acoplamiento.csv` |
 | Tables of surrogate parameters and identification ablation | NB07 outputs | `NB07_out/sustitutos/*.json`, `NB07_out/tabla_identificacion.csv` |
 | Table of learned grades and cost on the surrogates | NB08 outputs | `NB08_out/kappa_por_montaje.csv`, `tabla_disenos.csv`, `ablacion_kappa.csv` |
 
 `figures/src/fig_cl.py` draws an extra figure (C1 detail, step in r1) that is not in the paper.
 
-Order: `build_kit_data.py` → `kit_summary.py` → the remaining scripts. Running `build_kit_data.py`, `kit_summary.py` and `tab_constants.py` on this repository reproduces `data/kit_runs.csv`, `data/kit_summary.csv`, `data/constantes_kit_S1.csv` and the table of constants exactly.
+Order: `build_kit_data.py` → `kit_summary.py` → `kit_joint.py` (needed by `fig_kappa.py`) → `sim_check.py` → the remaining scripts. Running the scripts on this repository reproduces every file in `figures/src/data/` and the table of constants exactly. `rule_loo.py` reproduces the design-rule table (one entry, C2 with κ12 = 1, rounds to 6.2 instead of 6.3). `sim_check.py` takes about 2 min, and `stability.py` takes about 1 min.
 
 ## Re-running the notebooks
 
@@ -90,14 +96,14 @@ Run Jupyter from the repository root.
 
 * **NB05** (kit). `ACQUIRE = False` and `CONFIG = '<assembly folder>'` re-analyse the stored CSV files without the kit. `HW = 'sim'` runs everything on a simulated kit. On the kit, set `PORT` (for example `'COM3'` on Windows, `'/dev/ttyACM0'` on Linux, or `None` for auto-detection) and set `CHECK_ELECTRICO = True` only after the checks in section 0.
 * **NB07** (CPU, PyTorch). `MODE = 'quick'` checks that it runs in a few minutes, and `MODE = 'full'` is the paper run (about 40 min on 4 cores). It reads `factory_ref/` and `NB05_out/{C4_4pads, C2_2pads, C1_1pad}` and writes `NB07_out/`.
-* **NB08** (CPU, PyTorch). It reads `NB07_out/sustitutos/` and writes `NB08_out/`. `MODE = 'full'` takes about 2–3 h on 4 cores. Chains already stored in `NB08_out/cadenas/` are reused, so a full run on this repository only rebuilds the tables.
+* **NB08** (CPU, PyTorch). It reads `NB07_out/sustitutos/` and writes `NB08_out/`. Besides the 2-DOF PID designs and the fixed-structure comparator (FS) used in the paper, the notebook also tunes 2-DOF FOPID designs, which are not part of the paper. `MODE = 'full'` takes about 2–3 h on 4 cores. Chains already stored in `NB08_out/cadenas/` are reused, so a full run on this repository only rebuilds the tables.
 * **NB09** (kit). It reads `NB08_out/controladores_NB09.json` and `referencias_B0.json`. With `ACQUIRE = False` it re-analyses the runs stored in `NB09_out/<MONTAJE>/`. To run a new campaign on the kit, move or rename the existing `NB09_out/<MONTAJE>/` first, because the notebook resumes the stored `plan.json`. `HW = 'sim'` tests it without the kit.
 
 On Windows with Anaconda and PyTorch, the notebooks set `KMP_DUPLICATE_LIB_OK=TRUE` before importing torch.
 
 ## Requirements
 
-Python ≥ 3.9. See `requirements.txt`. `torch` is needed only for NB07 and NB08, and `tclab` only for NB05 and NB09 on the kit.
+Python ≥ 3.9. See `requirements.txt`. `torch` is needed only for NB07 and NB08, `statsmodels` only for `kit_joint.py`, and `tclab` only for NB05 and NB09 on the kit.
 
 ## License
 

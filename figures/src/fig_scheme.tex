@@ -1,0 +1,86 @@
+% Fig. 1: proposed scheme (offline PINN-based identification and tuning + online MIMO loop). Standalone TikZ.
+% v4 (20 Nov 2026): grey-box 3-node surrogate (pad conductance G_p), 2-DOF PID/FOPID, bounds on S and KS
+% over ensemble x input uncertainty; labels moved off blocks and lines.
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc,fit,backgrounds}
+\usepackage{amsmath,amssymb,bm}
+\definecolor{cB}{RGB}{40,60,160}\definecolor{cO}{RGB}{200,100,20}
+\definecolor{cG}{RGB}{40,130,60}\definecolor{cR}{RGB}{170,30,30}\definecolor{cK}{RGB}{110,40,150}
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, line width=0.6pt},
+  blk/.style={draw, align=center, inner sep=2.5pt, minimum height=7mm, line width=0.5pt},
+  sum/.style={draw, circle, inner sep=0pt, minimum size=3.4mm},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  bus/.style={cB, densely dashed, line width=0.7pt}]
+% ===================== OFFLINE =====================
+\node[box, draw=cB, fill=cB!6, text width=26mm] (exp) at (1.1,0)
+  {Open-loop tests\\ on the kit, assembly $\ell$\\ (steps in $u_1,u_2$;\\ APRBS)};
+\node[box, draw=cO, fill=cO!8, text width=52mm] (pinn) at (6.75,0)
+  {\textbf{$2\times2$ PINN ensemble}, $m=1,\dots,M$\\ $\mathcal N^{(m)}_{\mathbf w}(t)$ + residual of the\\ heater / heat-sink / sensor balance\\ $\Rightarrow \hat{\bm\vartheta}^{(m)}$ incl.\ pad conductances $G_{p,i}$};
+\node[box, draw=cO, fill=cO!8, text width=30mm] (sur) at (12.35,0)
+  {Grey-box surrogates\\ (network discarded):\\ closed-loop simulation\\ over $m$ and $\Delta_{\rm in}$};
+\node[box, draw=cB, fill=cB!6, text width=50mm] (tune) at (17.9,0)
+  {\textbf{Joint gradient tuning}\\ $\min_{\mathbf p}\,J_{\rm perf}+\rho J_{\rm rob}$, $\nabla_{\mathbf p}J$ by BPTT\\ $J_{\rm rob}$: $\bar\sigma(S)\le M_s^\ast$, $\bar\sigma(KS)\le\gamma^\ast$\\ $\mathbf p=(\bm\theta_1,\bm\theta_2,\kappa_{12},\kappa_{21},n_{ij},d_{ij})$};
+\draw[->] (exp) -- node[above, font=\scriptsize]{data} (pinn);
+\draw[->] (pinn) -- node[above, font=\scriptsize]{$\hat{\bm\vartheta}^{(m)}$} (sur);
+\draw[<->] (sur) -- node[above, font=\scriptsize]{$J,\ \nabla J$} (tune);
+\node[box, draw=cK, fill=cK!6, text width=64mm] (sweep) at (12.35,-1.75)
+  {\textbf{Prediction of $\hat\kappa^\ast(\lambda_{11})$}: scale $G_{p,i}$ in $\hat{\bm\vartheta}$\\ $\to$ virtual coupling levels and unseen assembly, retune $\mathbf p$};
+\draw[->, cK] (pinn.south) |- (sweep.west);
+\draw[->, cK] (sweep.east) -| ($(tune.south)+(-12mm,0)$);
+\begin{scope}[on background layer]
+\node[draw=gray!60, dashed, rounded corners=4pt, fill=gray!3, fit=(exp)(pinn)(sur)(tune)(sweep), inner sep=5pt] (off) {};
+\end{scope}
+\node[font=\scriptsize\itshape, anchor=south west] at (off.north west) {Offline design, per assembly $\ell$};
+% ===================== ONLINE =====================
+\def\ya{-5.4} \def\yb{-7.9}
+\node (r1) at (-0.4,\ya) {$r_1$}; \node (r2) at (-0.4,\yb) {$r_2$};
+\node[sum] (e1) at (0.5,\ya) {}; \node[sum] (e2) at (0.5,\yb) {};
+\node[blk, draw=cG, fill=cG!7, text width=34mm] (C1) at (3.55,\ya)
+  {\textbf{Controller 1} $(\bm\theta_1)$\\ 2-DOF PID\\ {\scriptsize 7 parameters, anti-windup $K_{t}$}};
+\node[blk, draw=cG, fill=cG!7, text width=34mm] (C2) at (3.55,\yb)
+  {\textbf{Controller 2} $(\bm\theta_2)$\\ 2-DOF PID\\ {\scriptsize 7 parameters, anti-windup $K_{t}$}};
+\node[sum] (s1) at (6.9,\ya) {}; \node[sum] (s2) at (6.9,\yb) {};
+\node[blk, draw=cK, fill=cK!8, minimum height=5.5mm] (D12) at (8.45,\ya-0.9) {$-\kappa_{12}\hat G_{12}/\hat G_{11}$};
+\node[blk, draw=cK, fill=cK!8, minimum height=5.5mm] (D21) at (8.45,\yb+0.9) {$-\kappa_{21}\hat G_{21}/\hat G_{22}$};
+\node[blk, draw=cR, fill=cR!6] (sat1) at (10.9,\ya) {sat $[0,100]\%$};
+\node[blk, draw=cR, fill=cR!6] (sat2) at (10.9,\yb) {sat $[0,100]\%$};
+\coordinate (t1) at (12.4,\ya); \coordinate (t2) at (12.9,\yb);
+\node[blk, minimum height=34mm, text width=27mm] (G) at (15.6,{(\ya+\yb)/2})
+  {\textbf{TCLab $2\times2$}\\ heaters $\to$ sensors\\[2pt] assembly $\ell$\\ (F, C4, C2, C1)};
+\draw[->] (r1) -- (e1); \draw[->] (e1) -- node[above, font=\scriptsize]{$e_1$} (C1);
+\draw[->] (r2) -- (e2); \draw[->] (e2) -- node[below, font=\scriptsize]{$e_2$} (C2);
+\draw[->] (C1) -- node[above, font=\scriptsize]{$v_1$} (s1); \draw[->] (C2) -- node[below, font=\scriptsize]{$v_2$} (s2);
+\draw[->] (s1) -- (sat1); \draw[->] (s2) -- (sat2);
+\draw[->] (sat1) -- node[above, font=\scriptsize, pos=0.85]{$u_1$} (sat1 -| G.west);
+\draw[->] (sat2) -- node[below, font=\scriptsize, pos=0.85]{$u_2$} (sat2 -| G.west);
+\fill (t1) circle (0.9pt); \fill (t2) circle (0.9pt);
+\draw[->, cK] (t2) |- (D12.east); \draw[->, cK] (D12.west) -| (s1.south);
+\draw[->, cK] (t1) |- (D21.east); \draw[->, cK] (D21.west) -| (s2.north);
+\draw[->] (G.east |- sat1) -- ++(1.1,0) node[right]{$y_1$};
+\draw[->] (G.east |- sat2) -- ++(1.1,0) node[right]{$y_2$};
+\def\yfb{-4.2}
+\draw[->] ($(G.east |- sat1)+(0.65,0)$) |- (0.5,\yfb) -- (e1.north);
+\draw[->] ($(G.east |- sat2)+(0.65,0)$) -- ++(0,-1.5) -| (e2.south);
+\node[font=\scriptsize] at ($(e1)+(-0.26,-0.26)$) {$-$};
+\node[font=\scriptsize] at ($(e2)+(-0.26,0.26)$) {$-$};
+\begin{scope}[on background layer]
+\node[draw=cG, dashed, rounded corners=3pt, fit=(C1)(C2), inner sep=4pt] (ctrls) {};
+\node[draw=cK, dashed, rounded corners=3pt, fit=(s1)(s2)(D12)(D21), inner sep=5pt] (dec) {};
+\end{scope}
+\node[cG, font=\scriptsize\bfseries, anchor=north west] at (ctrls.south west) {two 2-DOF controllers};
+\node[cK, font=\scriptsize\bfseries, anchor=north west] at (dec.south west) {partial inverted decoupler};
+% parameter download (bus) and identification data
+\def\ybus{-3.25} \def\yid{-2.75}
+\draw[bus] ($(tune.south)+(16mm,0)$) |- (ctrls.north |- 0,\ybus);
+\draw[->, bus] (ctrls.north |- 0,\ybus) -- (ctrls.north);
+\node[lab, text=cB, anchor=west] at ($(ctrls.north |- 0,\ybus)+(0.08,-0.42)$) {$\hat{\bm\theta}_1,\hat{\bm\theta}_2$};
+\path (dec.north) ++(0.6,0) coordinate (dn);
+\draw[->, bus] (dn |- 0,\ybus) -- (dn);
+\node[lab, text=cB, anchor=west] at ($(dn |- 0,\ybus)+(0.08,-0.42)$) {$\hat\kappa_{12},\hat\kappa_{21},\hat n_{ij},\hat d_{ij}$};
+\draw[->, cO, densely dashed] (G.north) -- (G.north |- 0,\yid) -| (exp.south);
+\node[lab, text=cO, anchor=north] at ($(exp.south |- 0,\yid)!0.5!(G.north |- 0,\yid)$) {identification data (open loop)};
+\node[font=\scriptsize\itshape, anchor=west] at (-0.6,-3.55) {Online, on the kit};
+\end{tikzpicture}
+\end{document}

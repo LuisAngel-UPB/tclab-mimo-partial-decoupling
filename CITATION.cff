@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these data or this code, please cite them as below and cite the associated paper."
-title: "tclab-mimo-partial-decoupling: data and code for learning how much to decouple a two-input two-output temperature control laboratory"
+title: "tclab-mimo-partial-decoupling: data and code for \"How much to decouple? An experimental study of partial inverted decoupling on a thermal process with physically graded coupling\""
 type: software
 authors:
   - given-names: Luis
@@ -27,4 +27,5 @@ abstract: >-
   whose thermal coupling is set physically (factory kit and a common heat sink with four, two
   or one thermal pads per transistor tab). Includes the notebooks that acquire, identify, tune
   a partial inverted decoupler jointly with 2-DOF PID controllers, and run the closed-loop
-  campaign, and the scripts that rebuild the figures and tables of the paper.
+  campaign, and the scripts that rebuild the figures and tables of the paper, including the
+  one-way partial decoupling rule (kappa12 = 0.75, kappa21 = 0).

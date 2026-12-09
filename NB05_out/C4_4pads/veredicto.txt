@@ -1,0 +1,1 @@
+GO: λ11 = 1.98 (fábrica 1.16), condición = 7.3, |T1−T2| alcanzable 7.3 °C (con 10–90 % de Q: 4.6 °C) -> correr E3 y seguir con la identificación MIMO
