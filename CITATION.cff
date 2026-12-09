@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite them as below and cite the associated paper."
+title: "tclab-mimo-partial-decoupling: data and code for learning how much to decouple a two-input two-output temperature control laboratory"
+type: software
+authors:
+  - given-names: Luis
+    family-names: Angel
+    orcid: "https://orcid.org/0000-0002-9156-9547"
+    affiliation: "Universidad Pontificia Bolivariana, Bucaramanga, Colombia"
+repository-code: "https://github.com/LuisAngel-UPB/tclab-mimo-partial-decoupling"
+url: "https://github.com/LuisAngel-UPB/tclab-mimo-partial-decoupling"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.0"
+keywords:
+  - TCLab
+  - multivariable control
+  - partial decoupling
+  - inverted decoupler
+  - PID tuning
+  - physics-informed neural networks
+  - differentiable control
+abstract: >-
+  Open-loop identification data, identified grey-box surrogates, tuned controllers and
+  closed-loop hardware runs of a two-input two-output temperature control laboratory (TCLab)
+  whose thermal coupling is set physically (factory kit and a common heat sink with four, two
+  or one thermal pads per transistor tab). Includes the notebooks that acquire, identify, tune
+  a partial inverted decoupler jointly with 2-DOF PID controllers, and run the closed-loop
+  campaign, and the scripts that rebuild the figures and tables of the paper.

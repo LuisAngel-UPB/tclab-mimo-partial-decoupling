@@ -1,0 +1,13 @@
+# Figures, tables and re-analysis
+numpy>=1.23
+pandas>=1.5
+scipy>=1.9
+matplotlib>=3.6
+pillow>=9.0
+# NB07 and NB08 (surrogates and gradient tuning, CPU only)
+torch>=2.0
+joblib>=1.2
+# NB05 and NB09 on the hardware
+tclab>=1.0.0
+# Notebooks
+jupyter
