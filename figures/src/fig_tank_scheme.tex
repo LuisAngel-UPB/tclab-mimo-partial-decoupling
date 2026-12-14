@@ -1,0 +1,38 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  tank/.style={draw,thick,minimum width=1.2cm,minimum height=1.2cm},
+  pipe/.style={thick,blue!60!black},
+  valve/.style={draw,thick,fill=white,circle,inner sep=0.8pt}]
+\node[tank] (T3) at (0,3.0) {};
+\node[tank] (T4) at (3.4,3.0) {};
+\node[tank] (T1) at (0,0.9) {};
+\node[tank] (T2) at (3.4,0.9) {};
+\foreach \t/\h/\n in {T3/0.35/3,T4/0.42/4,T1/0.75/1,T2/0.8/2}{
+  \fill[blue!20] ($(\t.south west)+(0.03,0.03)$) rectangle ($(\t.south east)+(-0.03,\h)$);
+  \node at ($(\t.north)+(0,-0.2)$) {Tank \n};}
+\draw[pipe,->] (T3.south) -- (T1.north);
+\draw[pipe,->] (T4.south) -- (T2.north);
+\draw[pipe,->] (T1.south) -- ++(0,-0.4);
+\draw[pipe,->] (T2.south) -- ++(0,-0.4);
+\draw[thick] (-1.0,-0.2) rectangle (4.4,-0.6); \node at (1.7,-0.4) {basin};
+\node[draw,circle,thick,minimum size=0.6cm] (P1) at (-2.3,-0.4) {$v_1$};
+\node[draw,circle,thick,minimum size=0.6cm] (P2) at (5.7,-0.4) {$v_2$};
+% pump 1
+\draw[pipe] (P1) -- (-2.3,1.2);
+\node[valve] (V1) at (-2.3,1.2) {$\gamma_1$};
+\draw[pipe,->] (V1) -- (T1.west|-V1) node[pos=0.45,above] {$\gamma_1k_1v_1$};
+\draw[pipe,->] (V1) -- (-2.3,4.4) -- (3.4,4.4) -- (T4.north);
+\node[above] at (1.7,4.4) {$(1-\gamma_1)k_1v_1$};
+% pump 2
+\draw[pipe] (P2) -- (5.7,1.2);
+\node[valve] (V2) at (5.7,1.2) {$\gamma_2$};
+\draw[pipe,->] (V2) -- (T2.east|-V2) node[pos=0.45,above] {$\gamma_2k_2v_2$};
+\draw[pipe,->] (V2) -- (5.7,3.95) -- (0,3.95) -- (T3.north);
+\node[fill=white,inner sep=1pt] at (1.7,3.95) {$(1-\gamma_2)k_2v_2$};
+\node[left] at ($(T1.south west)+(0,0.15)$) {$y_1=h_1$};
+\node[right] at ($(T2.south east)+(0,0.15)$) {$y_2=h_2$};
+\end{tikzpicture}
+\end{document}
